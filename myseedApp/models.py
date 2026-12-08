@@ -11,6 +11,15 @@ class Profile(models.Model):
 
     def __str__(self):
         return f"Profile of {self.user.username}"
+class Tag(models.Model):
+    name = models.CharField(max_length=30, unique=True)
+
+    class Meta:
+        ordering = ["name"]
+
+    def __str__(self):
+        return self.name    
+    
 class Post(models.Model):
     author = models.ForeignKey(
         User,

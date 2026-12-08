@@ -1,0 +1,11 @@
+{% extends "myseedApp/base.html" %}
+{% block title %}Add a tag{% endblock %}
+{% block content %}
+<h2>Add a tag</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+</form>
+<a href="{% url 'tag_list' %}">Back to tags</a>
+{% endblock %}

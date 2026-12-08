@@ -1,5 +1,5 @@
 from django import forms
-from .models import Post, Profile
+from .models import Post, Profile, Tag
 
 
 class ProfileForm(forms.ModelForm):
@@ -10,4 +10,12 @@ class ProfileForm(forms.ModelForm):
 class PostForm(forms.ModelForm):
     class Meta:
         model = Post
-        fields = ["title", "content"]        
+        fields = ["title", "content", "Tags"]
+        widgets = {
+            "tags": forms.CheckboxSelectMultiple,  
+        }
+
+class TagForm(forms.ModelForm):
+    class Meta:
+        model = Tag
+        fields = ["name"]              

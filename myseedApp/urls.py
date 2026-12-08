@@ -14,4 +14,8 @@ urlpatterns = [
     path("users/<int:user_id>/posts/add/", views.post_create, name="post_create"),
     path("posts/<int:pk>/update/", views.post_update, name="post_update"),
     path("posts/<int:pk>/delete/", views.post_delete, name="post_delete"),
+    path("tags/", views.tag_list, name="tag_list"),
+    path("tags/add/", views.tag_create, name="tag_create"),
+    path("tags/<int:pk>/", views.tag_detail, name="tag_detail"),
+    
 ]

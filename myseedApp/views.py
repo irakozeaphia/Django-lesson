@@ -2,8 +2,8 @@ from django.contrib.auth.models import User
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 
-from .forms import PostForm, ProfileForm
-from .models import Post, Profile
+from .forms import PostForm, ProfileForm, TagForm
+from .models import Post, Profile, Tag
 
 
 def hello(request):
@@ -132,3 +132,26 @@ def post_delete(request, pk):
         return redirect("user_posts", user_id=author_id)
 
     return render(request, "myseedApp/post_delete.html", {"post": post})
+
+def tag_list(request):
+    tags = Tag.objects.all()
+    return render(request, "myseedApp/tag_list.html", {"tags": tags})
+
+
+def tag_create(request):
+    if request.method == "POST":
+        form = TagForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect("tag_list")
+    else:
+        form = TagForm()
+
+    return render(request, "myseedApp/tag_form.html", {"form": form})
+
+
+def tag_detail(request, pk):
+    tag = get_object_or_404(Tag, pk=pk)
+    posts = tag.posts.select_related("author")
+    context = {"tag": tag, "posts": posts}
+    return render(request, "myseedApp/tag_detail.html", context)
