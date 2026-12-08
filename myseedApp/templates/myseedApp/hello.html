@@ -1,0 +1,6 @@
+{% extends "myseedApp/base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<h2>Welcome</h2>
+<p>Go to <a href="{% url 'user_list' %}">Users</a> to manage user profiles.</p>
+{% endblock %}
